@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+     const calon = ["Ajie", "Dede", "Deden", "Fadillah", "Fitri", "Iqbal", "Intan", "Ismi", "Haikal", "Rafly", "Luthfie", "Jajang", "Nur Alam", "Siti Jaozah", "Siti Sofariah", "aku"];
+const suara = {};
+calon.forEach(c => suara[c] = 0);
+
+function tampilkanHasil() {
+    let hasil = "--- HASIL SEMENTARA ---\n\n";
+    calon.forEach(c => {
+        hasil += `${c}: ${suara[c]} suara\n`;
+    });
+    alert(hasil);
+}
+
+while (true) {
+    const pilihan = prompt(`Pilih calon (atau ketik 'hasil' atau 'selesai'):\n\n${calon.join("\n")}`);
+    if (!pilihan) break;
+    const pilihanLower = pilihan.toLowerCase().trim();
+
+    if (pilihanLower === 'selesai') {
+        break;
+    } else if (pilihanLower === 'hasil') {
+        tampilkanHasil();
+        continue;
+    }
+
+    if (calon.includes(pilihan)) {
+        suara[pilihan]++;
+        alert(`Suara untuk ${pilihan} telah dihitung.`);
+    } else {
+        alert("Pilihan tidak valid.");
+    }
+}
+
+// Menampilkan hasil akhir saat voting selesai
+let hasilAkhir = "--- HASIL AKHIR VOTING ---\n\n";
+let pemenang = "";
+let suaraTerbanyak = -1;
+
+for (const c in suara) {
+    hasilAkhir += `${c}: ${suara[c]} suara\n`;
+    if (suara[c] > suaraTerbanyak) {
+        suaraTerbanyak = suara[c];
+        pemenang = c;
+    } else if (suara[c] === suaraTerbanyak) {
+        pemenang += ` & ${c}`;
+    }
+}
+
+if (suaraTerbanyak > 0) {
+    hasilAkhir += `\n--- PEMENANG ---\n${pemenang} dengan ${suaraTerbanyak} suara.`;
+} else {
+    hasilAkhir += "\nBelum ada suara yang masuk.";
+}
+
+alert(hasilAkhir);
+    </script>
+</body>
+</html>
